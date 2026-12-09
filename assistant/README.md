@@ -53,3 +53,12 @@ root: the root `setup.cfg` makes pytest import OptimUS, which needs bempp.
 BM25 alone on the 12 seed questions in `eval/seed_questions.jsonl`
 (measured 9 Nov 2026): a correct source in the top 8 for 8 of 12, top 20 for
 12 of 12. This is a starting point, not a target; the pilot sets the targets.
+
+## How many pieces are retrieved (k)
+
+`ask` and `search` send the top 10 pieces by default (`TOP_K` in
+`config.py`). This comes from the k sweep run on 2 Dec 2026 (local model
+qwen3.5:9b, 12 seed questions, 3 repeats each): correct answers for 6 of 12
+at k = 5 and k = 8, 7 of 12 at k = 10, and 10 of 12 at k = 15 and k = 20.
+Rule R2 picks the smallest k inside the 95% Wilson interval of the best
+result, which is k = 10. Use `-k` to try another value, for example `-k 5`.
